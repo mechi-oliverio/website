@@ -8,7 +8,7 @@ export const homeImages: SiteImage[] = [
   { src: "/images/home/04.webp", width: 1920, height: 1080 },
 ];
 
-// Newest first (WordPress upload date). The first 10 are shown before "Ver más".
+// Newest first (WordPress upload date). The order on the page is in content/gallery.ts.
 export const photoImages: SiteImage[] = [
   { src: "/images/photos/01.webp", width: 1080, height: 1350 },
   { src: "/images/photos/02.webp", width: 1080, height: 1350 },

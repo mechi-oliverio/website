@@ -17,9 +17,9 @@ npm run lint
 2. Reel
 3. About: text and video; "Ver más" opens Experience, Training and Languages
 4. Project: Amor a Primera Call
-5. Photos, with no title: the 8 most recent; "Ver más" loads the other 38 and "Ver menos" hides them again
+5. Photos, with no title: a grid with full rows (order and sizes in `content/gallery.ts`); 8 photos, "Ver más" loads the other 38 and "Ver menos" hides them again
 6. Teatro: Madres and Me lo dijeron mil veces
-7. Contact (centered footer)
+7. Contact: centered footer with mail and Instagram
 
 Each section starts with a small header ("01 — Reel") and backgrounds alternate white / cream. Everything is in `app/page.tsx`, with its styles in `app/page.module.css`.
 
@@ -30,7 +30,8 @@ Each section starts with a small header ("01 — Reel") and backgrounds alternat
 | Email, Instagram, Google tag | `content/site.ts` |
 | Videos (Reel, Amor a Primera Call) and plays | `content/projects.ts` |
 | About text and CV | `content/about.ts` |
-| Image list with sizes (Photos goes newest first) | `content/images.ts` |
+| Image list with sizes | `content/images.ts` |
+| Photos order and tile sizes | `content/gallery.ts` |
 | Optimized images | `public/images/` (WebP, at most 2000 px) |
 | Old addresses → page sections | `next.config.ts` (`redirects`) |
 

@@ -6,7 +6,8 @@ import { ShowMore } from "@/components/ShowMore";
 import { Slideshow } from "@/components/Slideshow";
 import { YouTube } from "@/components/YouTube";
 import { about } from "@/content/about";
-import { homeImages, photoImages } from "@/content/images";
+import { galleryTiles } from "@/content/gallery";
+import { homeImages } from "@/content/images";
 import { amorAPrimeraCall, plays, reel, type Play, type Video } from "@/content/projects";
 import { site } from "@/content/site";
 import styles from "./page.module.css";
@@ -29,7 +30,7 @@ export default function Home() {
               Photos
             </h2>
             <div className="reveal">
-              <Photos images={photoImages} label="Mechi Oliverio, fotografía" layout="grid" initial={8} />
+              <Photos images={galleryTiles} label="Mechi Oliverio, fotografía" layout="grid" initial={8} />
             </div>
           </div>
         </section>
@@ -229,24 +230,55 @@ function PlayBlock({ play, flip }: { play: Play; flip: boolean }) {
 function ContactFooter() {
   return (
     <footer id="contact" className={styles.footer} aria-labelledby="contact-title">
-      <h2 id="contact-title" className={styles.heading}>
-        <span>05</span> <span>Contact</span>
+      <h2 id="contact-title" className="visually-hidden">
+        Contact
       </h2>
-      <a className={styles.email} href={`mailto:${site.email}`}>
-        {site.email}
-      </a>
-      <a className={styles.instagram} href={site.instagram.url} target="_blank" rel="noopener">
-        <InstagramIcon />
-        <span className="visually-hidden">Instagram {site.instagram.handle}</span>
-      </a>
+      <ul className={styles.contactLinks}>
+        <li>
+          <a href={`mailto:${site.email}`}>
+            <MailIcon />
+            <span>{site.email}</span>
+          </a>
+        </li>
+        <li>
+          <a href={site.instagram.url} target="_blank" rel="noopener">
+            <InstagramIcon />
+            <span>
+              <span className="visually-hidden">Instagram </span>
+              {site.instagram.handle}
+            </span>
+          </a>
+        </li>
+      </ul>
       <p className={styles.rights}>© {site.name}. All Rights Reserved.</p>
     </footer>
   );
 }
 
+const iconProps = {
+  viewBox: "0 0 24 24",
+  width: 22,
+  height: 22,
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.6,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;
+
+function MailIcon() {
+  return (
+    <svg {...iconProps}>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </svg>
+  );
+}
+
 function InstagramIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <svg {...iconProps}>
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4.2" />
       <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />

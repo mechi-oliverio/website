@@ -9,11 +9,14 @@ import styles from "./Photos.module.css";
 // The viewer (and its CSS) is only downloaded the first time a photo is opened.
 const PhotoViewer = dynamic(() => import("./PhotoViewer"), { ssr: false });
 
+/** A photo; in the grid, `span` makes it 2 cells wide or 2 × 2. */
+type Photo = SiteImage & { span?: "single" | "wide" | "feature" };
+
 type Props = {
-  images: SiteImage[];
+  images: Photo[];
   /** Alt text; each photo gets "<label>, n de total". */
   label: string;
-  /** "grid": masonry columns. "strip": one row that scrolls sideways. */
+  /** "grid": rows of square-ish tiles (see content/gallery.ts). "strip": one row that scrolls sideways. */
   layout: "grid" | "strip";
   /** Grid only: how many photos to show before "Ver más". The rest load on click. */
   initial?: number;
@@ -39,26 +42,38 @@ export function Photos({ images, label, layout, initial = images.length }: Props
 
   return (
     <>
-      <ul ref={listRef} className={styles[layout]}>
-        {visible.map((image, i) => (
-          <li key={image.src} className={styles.item}>
-            <button type="button" className={styles.button} onClick={() => setOpenAt(i)}>
-              <Image
-                src={image.src}
-                alt={alt(i + 1)}
-                width={image.width}
-                height={image.height}
-                sizes={
-                  layout === "grid"
-                    ? "(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 380px"
-                    : `${Math.round((360 * image.width) / image.height)}px`
-                }
-                className={styles.image}
-              />
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className={styles.wrap}>
+        <ul ref={listRef} className={styles[layout]}>
+          {visible.map((image, i) => (
+            <li key={image.src} className={styles.item} data-span={image.span ?? "single"}>
+              <button type="button" className={styles.button} onClick={() => setOpenAt(i)}>
+                {layout === "grid" ? (
+                  <Image
+                    src={image.src}
+                    alt={alt(i + 1)}
+                    fill
+                    sizes={
+                      image.span === "single" || !image.span
+                        ? "(max-width: 900px) 50vw, 300px"
+                        : "(max-width: 900px) 100vw, 620px"
+                    }
+                    className={styles.image}
+                  />
+                ) : (
+                  <Image
+                    src={image.src}
+                    alt={alt(i + 1)}
+                    width={image.width}
+                    height={image.height}
+                    sizes={`${Math.round((360 * image.width) / image.height)}px`}
+                    className={styles.image}
+                  />
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {collapsible && (
         <div className={styles.more}>
