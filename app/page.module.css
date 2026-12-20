@@ -41,6 +41,8 @@
 }
 
 .heroText {
+  /* 70% of the original clamp(56px, 12vw, 176px). */
+  --name-size: clamp(40px, 8.4vw, 123px);
   position: absolute;
   left: var(--gutter);
   right: var(--gutter);
@@ -48,7 +50,7 @@
 }
 
 .heroName {
-  font-size: clamp(56px, 12vw, 176px);
+  font-size: var(--name-size);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 0.88;
@@ -60,7 +62,12 @@
 }
 
 .heroRole {
-  margin: 18px 0 0 0.3em;
+  /*
+   * In Inter 800 the "O" of OLIVERIO starts its ink at ~3.5% of the font
+   * size; "Actriz" starts flush. This shift lines up both left edges at
+   * every screen size.
+   */
+  margin: 14px 0 0 calc(var(--name-size) * 0.035);
   font-size: clamp(13px, 1.4vw, 16px);
   font-weight: 500;
   letter-spacing: 0.3em;
@@ -139,6 +146,11 @@
   color: var(--color-text);
 }
 
+.projectTitle {
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
 /* ---------- about ---------- */
 
 .aboutGrid {
@@ -211,11 +223,11 @@
   background: #000;
 }
 
+/* Credits fill the width of the video, in even columns. */
 .credits {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 32px;
-  max-width: 920px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 32px;
   margin: 28px 0 0;
   font-size: 13px;
   line-height: 1.55;
@@ -231,7 +243,7 @@
 }
 
 .credits dd {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
 }
 
 /* ---------- teatro ---------- */
@@ -391,6 +403,12 @@
 
   .playText {
     max-width: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .credits {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
