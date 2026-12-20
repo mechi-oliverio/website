@@ -25,10 +25,7 @@ export default function Home() {
 
         <section id="photos" className={`${styles.section} ${styles.alt}`} aria-labelledby="photos-title">
           <div className={styles.container}>
-            {/* No visible title here; screen readers still get one. */}
-            <h2 id="photos-title" className="visually-hidden">
-              Photos
-            </h2>
+            <SectionTitle id="photos-title" number="04" label="Photos" />
             <div className="reveal">
               <Photos images={galleryTiles} label="Mechi Oliverio, fotografía" layout="grid" initial={8} />
             </div>
@@ -37,7 +34,7 @@ export default function Home() {
 
         <section id="teatro" className={styles.section} aria-labelledby="teatro-title">
           <div className={styles.container}>
-            <SectionTitle id="teatro-title" number="04" label="Teatro" />
+            <SectionTitle id="teatro-title" number="05" label="Teatro" />
           </div>
           {plays.map((play, i) => (
             <PlayBlock key={play.id} play={play} flip={i % 2 === 1} />
@@ -166,7 +163,7 @@ function VideoSection({
         </div>
         <dl className={styles.credits}>
           {video.credits.map((credit) => (
-            <div key={credit.role}>
+            <div key={credit.role} className={credit.fullRow ? styles.creditFull : undefined}>
               <dt>{credit.role}</dt>
               <dd>
                 <RichText text={credit.names} />

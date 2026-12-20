@@ -146,7 +146,8 @@
   color: var(--color-text);
 }
 
-.projectTitle {
+.projectTitle,
+.playTitle {
   text-transform: uppercase;
   letter-spacing: -0.02em;
 }
@@ -223,11 +224,14 @@
   background: #000;
 }
 
-/* Credits fill the width of the video, in even columns. */
+/*
+ * Credits in up to 3 columns, each as wide as its longest line so every
+ * credit stays on one line (they wrap only if the screen is too narrow).
+ */
 .credits {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px 32px;
+  grid-template-columns: repeat(3, minmax(0, max-content));
+  gap: 18px clamp(32px, 5vw, 72px);
   margin: 28px 0 0;
   font-size: 13px;
   line-height: 1.55;
@@ -244,6 +248,12 @@
 
 .credits dd {
   margin: 4px 0 0;
+}
+
+/* A long credit (the Reel's "Textos") gets a line of its own. */
+.creditFull {
+  grid-column: 1 / -1;
+  max-width: 760px;
 }
 
 /* ---------- teatro ---------- */
@@ -408,7 +418,7 @@
 
 @media (max-width: 700px) {
   .credits {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

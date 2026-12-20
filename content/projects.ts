@@ -1,7 +1,7 @@
 import { madresImages, meLoDijeronImages, meLoDijeronPoster, type SiteImage } from "./images";
 
-/** One line of video credits: a role and who did it. */
-export type Credit = { role: string; names: string };
+/** One line of video credits: a role and who did it. `fullRow` gives it its own line. */
+export type Credit = { role: string; names: string; fullRow?: boolean };
 
 /** A titled list of people, e.g. the cast or the crew of a play. */
 export type CreditGroup = { title: string; items: string[] };
@@ -36,6 +36,7 @@ export const reel: Video = {
     { role: "Producción ejecutiva", names: productoras },
     {
       role: "Textos",
+      fullRow: true,
       names:
         "*Terapia de Pareja* de Mónica Portillo, *Madres* & *Me lo dijeron mil veces* de Elena Díaz Barrigón, *Escombros* de Carlos Bianchi & Elena Díaz Barrigón, *Amor a Primera Call* de Mechi Oliverio",
     },
