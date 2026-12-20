@@ -2,7 +2,7 @@
 export const about = {
   /** Always visible. */
   intro: [
-    "Soy Mechi Oliverio, actriz argentina viviendo en España desde el 2018: 3 años en Barcelona y desde entonces en Madrid.",
+    "Soy Mechi Oliverio, actriz argentina viviendo en España desde el 2018 – 3 años en Barcelona y desde entonces en Madrid.",
     "Trabajé 10 años en publicidad, liderando proyectos y equipos de trabajo tanto en agencia creativa como en agencia de producción. Desde mi llegada a España me estoy formando como actriz en distintas escuelas y talleres de interpretación, voz, cuerpo, investigación y producción teatral.",
     "En 2021 y 2022 formé parte de la compañía de teatro *La Piconera* como actriz y ayudante de dirección de la obra *Me lo dijeron mil veces* programada en el Teatro Lara. Desde el 2023 y al día de hoy formo parte como actriz de la obra de teatro *MADRES*, actualmente en cartel en el Teatro Lara.",
   ],

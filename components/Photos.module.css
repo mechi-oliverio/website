@@ -8,6 +8,7 @@
 /* ---------- masonry grid ---------- */
 
 .grid {
+  scroll-margin-top: 32px;
   columns: 3;
   column-gap: 12px;
 }

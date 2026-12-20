@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { SiteImage } from "@/content/images";
 import styles from "./Photos.module.css";
 
@@ -24,11 +24,22 @@ export function Photos({ images, label, layout, initial = images.length }: Props
   const [openAt, setOpenAt] = useState(-1);
   const [showAll, setShowAll] = useState(false);
   const alt = (n: number) => `${label}, ${n} de ${images.length}`;
-  const visible = layout === "grid" && !showAll ? images.slice(0, initial) : images;
+  const listRef = useRef<HTMLUListElement>(null);
+  const collapsible = layout === "grid" && initial < images.length;
+  const visible = collapsible && !showAll ? images.slice(0, initial) : images;
+
+  const toggle = () => {
+    if (showAll) {
+      // Back to the top of the photos, so closing doesn't leave the visitor
+      // far down the page.
+      listRef.current?.scrollIntoView({ block: "start" });
+    }
+    setShowAll(!showAll);
+  };
 
   return (
     <>
-      <ul className={styles[layout]}>
+      <ul ref={listRef} className={styles[layout]}>
         {visible.map((image, i) => (
           <li key={image.src} className={styles.item}>
             <button type="button" className={styles.button} onClick={() => setOpenAt(i)}>
@@ -49,10 +60,10 @@ export function Photos({ images, label, layout, initial = images.length }: Props
         ))}
       </ul>
 
-      {visible.length < images.length && (
+      {collapsible && (
         <div className={styles.more}>
-          <button type="button" onClick={() => setShowAll(true)}>
-            Ver más
+          <button type="button" aria-expanded={showAll} onClick={toggle}>
+            {showAll ? "Ver menos" : "Ver más"}
           </button>
         </div>
       )}

@@ -7,12 +7,11 @@
 }
 
 .section {
-  padding: var(--section-space) 0 0;
+  padding: var(--section-space) 0;
 }
 
+/* Every other section is cream: white / cream / white / cream... */
 .alt {
-  margin-top: var(--section-space);
-  padding-bottom: var(--section-space);
   background: var(--color-alt);
 }
 
@@ -111,35 +110,33 @@
   }
 }
 
-/* ---------- section titles ---------- */
+/* ---------- section headers: "01 — Reel" ---------- */
 
 .heading {
-  margin-bottom: clamp(28px, 4vw, 48px);
-}
-
-.eyebrow {
   display: flex;
   gap: 14px;
-  margin: 0 0 14px;
+  margin: 0 0 clamp(28px, 4vw, 44px);
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.4;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
 
-.eyebrow span + span::before {
+.heading span + span::before {
   content: "—";
   margin-right: 14px;
 }
 
-.title {
-  font-size: clamp(32px, 4.6vw, 60px);
+/* Project and play names, under the section header. */
+.projectTitle,
+.playTitle {
+  margin: 0 0 24px;
+  font-size: clamp(26px, 3vw, 40px);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
 }
 
 /* ---------- about ---------- */
@@ -154,12 +151,6 @@
 .aboutText {
   max-width: 640px;
   color: #3a3a3a;
-}
-
-.aboutText p:first-child {
-  font-size: clamp(18px, 1.8vw, 22px);
-  line-height: 1.5;
-  color: var(--color-text);
 }
 
 .aboutMedia {
@@ -275,14 +266,6 @@
   color: #3a3a3a;
 }
 
-.playTitle {
-  margin-bottom: 24px;
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  color: var(--color-text);
-}
-
 .handle {
   font-weight: 600;
   color: var(--color-text);
@@ -333,16 +316,9 @@
   text-align: center;
 }
 
-.footer .eyebrow {
+.footer .heading {
+  margin-bottom: 0;
   color: rgb(255 255 255 / 0.5);
-}
-
-.footerTitle {
-  font-size: clamp(32px, 4.6vw, 60px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  text-transform: uppercase;
 }
 
 .email {
@@ -360,17 +336,18 @@
   background-size: 100% 1px;
 }
 
-.footerLink {
-  margin-top: 18px;
-  font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.75;
-  text-decoration: none;
+.instagram {
+  display: inline-flex;
+  margin-top: 28px;
+  padding: 8px;
+  border-radius: 50%;
+  opacity: 0.8;
+  transition: opacity 0.2s, background-color 0.2s;
 }
 
-.footerLink:hover {
+.instagram:hover {
   opacity: 1;
+  background: rgb(255 255 255 / 0.1);
 }
 
 .rights {

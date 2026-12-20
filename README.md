@@ -17,11 +17,11 @@ npm run lint
 2. Reel
 3. About: text and video; "Ver más" opens Experience, Training and Languages
 4. Project: Amor a Primera Call
-5. Photos, with no title: the 10 most recent; "Ver más" loads the other 36
+5. Photos, with no title: the 8 most recent; "Ver más" loads the other 38 and "Ver menos" hides them again
 6. Teatro: Madres and Me lo dijeron mil veces
 7. Contact (centered footer)
 
-Everything is in `app/page.tsx`, with its styles in `app/page.module.css`.
+Each section starts with a small header ("01 — Reel") and backgrounds alternate white / cream. Everything is in `app/page.tsx`, with its styles in `app/page.module.css`.
 
 ## Where the content is
 

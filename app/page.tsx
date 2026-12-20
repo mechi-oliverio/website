@@ -17,25 +17,26 @@ export default function Home() {
     <>
       <Hero />
       <main>
-        <VideoSection video={reel} number="01" />
+        {/* Backgrounds alternate white / cream, starting with white. */}
+        <VideoSection video={reel} number="01" label="Reel" />
         <AboutSection />
-        <VideoSection video={amorAPrimeraCall} number="03" eyebrow="Proyecto" />
+        <VideoSection video={amorAPrimeraCall} number="03" label="Proyecto" showTitle />
 
-        <section id="photos" className={styles.section} aria-labelledby="photos-title">
+        <section id="photos" className={`${styles.section} ${styles.alt}`} aria-labelledby="photos-title">
           <div className={styles.container}>
             {/* No visible title here; screen readers still get one. */}
             <h2 id="photos-title" className="visually-hidden">
               Photos
             </h2>
             <div className="reveal">
-              <Photos images={photoImages} label="Mechi Oliverio, fotografía" layout="grid" initial={10} />
+              <Photos images={photoImages} label="Mechi Oliverio, fotografía" layout="grid" initial={8} />
             </div>
           </div>
         </section>
 
-        <section id="teatro" className={`${styles.section} ${styles.alt}`} aria-labelledby="teatro-title">
+        <section id="teatro" className={styles.section} aria-labelledby="teatro-title">
           <div className={styles.container}>
-            <SectionTitle id="teatro-title" number="04" title="Teatro" />
+            <SectionTitle id="teatro-title" number="04" label="Teatro" />
           </div>
           {plays.map((play, i) => (
             <PlayBlock key={play.id} play={play} flip={i % 2 === 1} />
@@ -70,25 +71,20 @@ function Hero() {
   );
 }
 
-function SectionTitle({ id, number, title, eyebrow }: { id: string; number: string; title: string; eyebrow?: string }) {
+/** Small section header: "01 — Reel". */
+function SectionTitle({ id, number, label }: { id: string; number: string; label: string }) {
   return (
-    <div className={`${styles.heading} reveal`}>
-      <p className={styles.eyebrow}>
-        <span>{number}</span>
-        {eyebrow && <span>{eyebrow}</span>}
-      </p>
-      <h2 id={id} className={styles.title}>
-        {title}
-      </h2>
-    </div>
+    <h2 id={id} className={`${styles.heading} reveal`}>
+      <span>{number}</span> <span>{label}</span>
+    </h2>
   );
 }
 
 function AboutSection() {
   return (
-    <section id="about" className={styles.section} aria-labelledby="about-title">
+    <section id="about" className={`${styles.section} ${styles.alt}`} aria-labelledby="about-title">
       <div className={styles.container}>
-        <SectionTitle id="about-title" number="02" title="About" />
+        <SectionTitle id="about-title" number="02" label="About" />
         <div className={styles.aboutGrid}>
           <div className={`${styles.aboutText} reveal`}>
             {about.intro.map((paragraph) => (
@@ -146,12 +142,24 @@ function AboutSection() {
   );
 }
 
-function VideoSection({ video, number, eyebrow }: { video: Video; number: string; eyebrow?: string }) {
+function VideoSection({
+  video,
+  number,
+  label,
+  showTitle = false,
+}: {
+  video: Video;
+  number: string;
+  label: string;
+  /** Show the video's name under the header (for projects). */
+  showTitle?: boolean;
+}) {
   const titleId = `${video.id}-title`;
   return (
     <section id={video.id} className={styles.section} aria-labelledby={titleId}>
       <div className={styles.container}>
-        <SectionTitle id={titleId} number={number} title={video.title} eyebrow={eyebrow} />
+        <SectionTitle id={titleId} number={number} label={label} />
+        {showTitle && <h3 className={`${styles.projectTitle} reveal`}>{video.title}</h3>}
         <div className={`${styles.video} reveal`}>
           <YouTube id={video.youtubeId} title={video.title} />
         </div>
@@ -221,19 +229,27 @@ function PlayBlock({ play, flip }: { play: Play; flip: boolean }) {
 function ContactFooter() {
   return (
     <footer id="contact" className={styles.footer} aria-labelledby="contact-title">
-      <p className={styles.eyebrow}>
-        <span>05</span>
-      </p>
-      <h2 id="contact-title" className={styles.footerTitle}>
-        Contact
+      <h2 id="contact-title" className={styles.heading}>
+        <span>05</span> <span>Contact</span>
       </h2>
       <a className={styles.email} href={`mailto:${site.email}`}>
         {site.email}
       </a>
-      <a className={styles.footerLink} href={site.instagram.url} target="_blank" rel="noopener">
-        Instagram {site.instagram.handle}
+      <a className={styles.instagram} href={site.instagram.url} target="_blank" rel="noopener">
+        <InstagramIcon />
+        <span className="visually-hidden">Instagram {site.instagram.handle}</span>
       </a>
       <p className={styles.rights}>© {site.name}. All Rights Reserved.</p>
     </footer>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
   );
 }
