@@ -28,7 +28,7 @@ const feature = (n: string) => tile(n, "feature");
 
 export const galleryTiles: GalleryTile[] = [
   // --- first view: 8 photos (3 rows) ---
-  feature("02"), // collage
+  feature("19"), // collage
   single("01"),
   single("04"),
   single("29"),
@@ -39,7 +39,7 @@ export const galleryTiles: GalleryTile[] = [
 
   // --- after "Ver más" ---
   wide("20"),
-  single("15"),
+  single("11"), // collage
   single("12"),
 
   single("17"),
@@ -52,9 +52,10 @@ export const galleryTiles: GalleryTile[] = [
 
   single("43"),
   single("41"),
-  feature("19"), // collage
+  wide("32"),
   single("33"),
   single("31"),
+  wide("36"),
 
   wide("40"),
   single("37"),
@@ -64,9 +65,6 @@ export const galleryTiles: GalleryTile[] = [
   single("10"), // collage
   single("44"),
   single("45"),
-
-  wide("32"),
-  wide("36"),
 
   single("23"),
   single("22"),
@@ -79,9 +77,11 @@ export const galleryTiles: GalleryTile[] = [
 
   single("26"),
   single("13"),
-  single("11"), // collage
+  single("15"),
   single("07"),
 
+  // --- last: the short-hair collage ---
+  feature("02"), // collage
   single("05"),
   single("06"),
   single("34"),
