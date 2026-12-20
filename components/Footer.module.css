@@ -1,0 +1,35 @@
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  letter-spacing: var(--tracking);
+  text-transform: uppercase;
+}
+
+.light {
+  max-width: var(--max-width);
+  margin: 80px auto 0;
+  padding: 28px var(--gutter) 36px;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+}
+
+.dark {
+  padding: 20px var(--gutter);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.instagram {
+  display: inline-flex;
+  padding: 4px;
+  margin: -4px;
+}
+
+.instagram:hover {
+  opacity: 0.7;
+}
+
+.rights {
+  margin: 0;
+}
