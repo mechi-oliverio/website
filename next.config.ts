@@ -1,16 +1,28 @@
 import type { NextConfig } from "next";
 
-/** Addresses of the old WordPress site and where they live now. */
+/**
+ * The site is a single page. Old addresses (WordPress, and the first
+ * multi-page version) land on the matching section.
+ */
 const oldPages: Record<string, string> = {
-  "/madres-2": "/projects/madres",
-  "/madres": "/projects/madres",
-  "/amor-a-primera-call": "/projects/amor-a-primera-call",
-  "/me-lo-dijeron-mil-veces": "/projects/me-lo-dijeron-mil-veces",
-  "/terapia-de-pareja": "/projects/terapia-de-pareja",
-  "/contacto": "/contact",
-  "/videobook": "/reel",
-  "/reel-viejo": "/reel",
-  "/contact-old": "/contact",
+  "/reel": "/#reel",
+  "/reel-viejo": "/#reel",
+  "/videobook": "/#reel",
+  "/amor-a-primera-call": "/#amor-a-primera-call",
+  "/projects/amor-a-primera-call": "/#amor-a-primera-call",
+  "/photos": "/#photos",
+  "/projects": "/#teatro",
+  "/madres": "/#madres",
+  "/madres-2": "/#madres",
+  "/projects/madres": "/#madres",
+  "/me-lo-dijeron-mil-veces": "/#me-lo-dijeron-mil-veces",
+  "/projects/me-lo-dijeron-mil-veces": "/#me-lo-dijeron-mil-veces",
+  "/contact": "/#contact",
+  "/contacto": "/#contact",
+  "/contact-old": "/#contact",
+  "/about": "/",
+  "/terapia-de-pareja": "/",
+  "/projects/terapia-de-pareja": "/",
 };
 
 const nextConfig: NextConfig = {
@@ -20,7 +32,16 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [75],
     localPatterns: [{ pathname: "/images/**", search: "" }],
-    remotePatterns: [],
+    // Optimized images are cached for a year (they never change in place).
+    minimumCacheTTL: 31536000,
+  },
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
   async redirects() {
     return [

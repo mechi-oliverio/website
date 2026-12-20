@@ -1,18 +1,24 @@
 import Link from "next/link";
-import { Footer } from "@/components/Footer";
-import { SiteNav } from "@/components/SiteNav";
 
 export default function NotFound() {
   return (
-    <>
-      <SiteNav variant="bar" />
-      <main id="contenido" style={{ maxWidth: 1200, margin: "0 auto", padding: "64px var(--gutter)" }}>
-        <h1 style={{ fontSize: 48, textTransform: "uppercase", marginBottom: 16 }}>No encontrada</h1>
-        <p>
-          Esta página no existe. <Link href="/">Volver al inicio</Link>
-        </p>
-      </main>
-      <Footer />
-    </>
+    <main
+      style={{
+        minHeight: "100svh",
+        display: "grid",
+        placeContent: "center",
+        gap: 16,
+        padding: "var(--gutter)",
+        textAlign: "center",
+      }}
+    >
+      <h1 style={{ fontSize: "clamp(40px, 8vw, 96px)", fontWeight: 800, letterSpacing: "-0.04em" }}>
+        404
+      </h1>
+      <p>Esta página no existe.</p>
+      <Link href="/" style={{ fontWeight: 600 }}>
+        Volver a la web
+      </Link>
+    </main>
   );
 }

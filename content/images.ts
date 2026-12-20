@@ -85,5 +85,3 @@ export const meLoDijeronImages: SiteImage[] = [
 ];
 
 export const meLoDijeronPoster: SiteImage = { src: "/images/me-lo-dijeron-mil-veces/poster.webp", width: 1200, height: 1800 };
-
-export const contactImage: SiteImage = { src: "/images/contacto.webp", width: 1200, height: 1200 };
