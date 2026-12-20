@@ -20,7 +20,7 @@ const oldPages: Record<string, string> = {
   "/contact": "/#contact",
   "/contacto": "/#contact",
   "/contact-old": "/#contact",
-  "/about": "/",
+  "/about": "/#about",
   "/terapia-de-pareja": "/",
   "/projects/terapia-de-pareja": "/",
 };

@@ -1,0 +1,33 @@
+.content:not([hidden]) {
+  animation: show 0.5s var(--ease-out);
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.actions {
+  margin-top: 32px;
+}
+
+/* Shared pill button ("Ver más"), also used by Photos. */
+.button {
+  padding: 14px 28px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}

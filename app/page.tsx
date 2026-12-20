@@ -1,8 +1,11 @@
 import Image from "next/image";
+import { LoopVideo } from "@/components/LoopVideo";
 import { Photos } from "@/components/Photos";
 import { RichText } from "@/components/RichText";
+import { ShowMore } from "@/components/ShowMore";
 import { Slideshow } from "@/components/Slideshow";
 import { YouTube } from "@/components/YouTube";
+import { about } from "@/content/about";
 import { homeImages, photoImages } from "@/content/images";
 import { amorAPrimeraCall, plays, reel, type Play, type Video } from "@/content/projects";
 import { site } from "@/content/site";
@@ -15,13 +18,17 @@ export default function Home() {
       <Hero />
       <main>
         <VideoSection video={reel} number="01" />
-        <VideoSection video={amorAPrimeraCall} number="02" eyebrow="Proyecto" />
+        <AboutSection />
+        <VideoSection video={amorAPrimeraCall} number="03" eyebrow="Proyecto" />
 
         <section id="photos" className={styles.section} aria-labelledby="photos-title">
           <div className={styles.container}>
-            <SectionTitle id="photos-title" number="03" title="Photos" />
+            {/* No visible title here; screen readers still get one. */}
+            <h2 id="photos-title" className="visually-hidden">
+              Photos
+            </h2>
             <div className="reveal">
-              <Photos images={photoImages} label="Mechi Oliverio, fotografía" layout="grid" initial={12} />
+              <Photos images={photoImages} label="Mechi Oliverio, fotografía" layout="grid" initial={10} />
             </div>
           </div>
         </section>
@@ -74,6 +81,68 @@ function SectionTitle({ id, number, title, eyebrow }: { id: string; number: stri
         {title}
       </h2>
     </div>
+  );
+}
+
+function AboutSection() {
+  return (
+    <section id="about" className={styles.section} aria-labelledby="about-title">
+      <div className={styles.container}>
+        <SectionTitle id="about-title" number="02" title="About" />
+        <div className={styles.aboutGrid}>
+          <div className={`${styles.aboutText} reveal`}>
+            {about.intro.map((paragraph) => (
+              <p key={paragraph}>
+                <RichText text={paragraph} />
+              </p>
+            ))}
+
+            <ShowMore>
+              <div className={styles.cv}>
+                <section aria-labelledby="experiencia-title">
+                  <h3 id="experiencia-title">Experiencia profesional</h3>
+                  <ul>
+                    {about.experiencia.map((item) => (
+                      <li key={item.obra}>
+                        <strong>{item.obra}</strong>
+                        <span>{[item.fechas, item.lugar, item.rol].filter(Boolean).join(" · ")}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                <section aria-labelledby="formacion-title">
+                  <h3 id="formacion-title">Formación</h3>
+                  <ul>
+                    {about.formacion.map((item) => (
+                      <li key={item.donde + item.que}>
+                        <strong>{item.donde}</strong>
+                        <span>
+                          {item.que} · {item.lugar}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                <section aria-labelledby="idiomas-title">
+                  <h3 id="idiomas-title">Idiomas</h3>
+                  <ul>
+                    {about.idiomas.map((item) => (
+                      <li key={item.idioma}>
+                        <strong>{item.idioma}</strong>
+                        <span>{item.nivel}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+            </ShowMore>
+          </div>
+          <div className={`${styles.aboutMedia} reveal`}>
+            <LoopVideo {...about.video} className={styles.aboutVideo} />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

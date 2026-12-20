@@ -15,10 +15,11 @@ npm run lint
 
 1. Portada: photo slideshow with the name
 2. Reel
-3. Project: Amor a Primera Call
-4. Photos (shows 12 photos; "Ver todas" opens all 46)
-5. Teatro: Madres and Me lo dijeron mil veces
-6. Contact (centered footer)
+3. About: text and video; "Ver más" opens Experience, Training and Languages
+4. Project: Amor a Primera Call
+5. Photos, with no title: the 10 most recent; "Ver más" loads the other 36
+6. Teatro: Madres and Me lo dijeron mil veces
+7. Contact (centered footer)
 
 Everything is in `app/page.tsx`, with its styles in `app/page.module.css`.
 
@@ -28,7 +29,8 @@ Everything is in `app/page.tsx`, with its styles in `app/page.module.css`.
 | --- | --- |
 | Email, Instagram, Google tag | `content/site.ts` |
 | Videos (Reel, Amor a Primera Call) and plays | `content/projects.ts` |
-| Image list with sizes | `content/images.ts` |
+| About text and CV | `content/about.ts` |
+| Image list with sizes (Photos goes newest first) | `content/images.ts` |
 | Optimized images | `public/images/` (WebP, at most 2000 px) |
 | Old addresses → page sections | `next.config.ts` (`redirects`) |
 

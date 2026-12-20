@@ -15,7 +15,7 @@ type Props = {
   label: string;
   /** "grid": masonry columns. "strip": one row that scrolls sideways. */
   layout: "grid" | "strip";
-  /** Grid only: how many photos to show before "Ver todas". */
+  /** Grid only: how many photos to show before "Ver más". The rest load on click. */
   initial?: number;
 };
 
@@ -52,7 +52,7 @@ export function Photos({ images, label, layout, initial = images.length }: Props
       {visible.length < images.length && (
         <div className={styles.more}>
           <button type="button" onClick={() => setShowAll(true)}>
-            Ver todas ({images.length})
+            Ver más
           </button>
         </div>
       )}
