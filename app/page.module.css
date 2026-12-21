@@ -391,7 +391,9 @@
   .aboutMedia {
     position: static;
     order: -1;
+    width: 100%;
     max-width: 280px;
+    margin-inline: auto;
   }
 
   .aboutText {

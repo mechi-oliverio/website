@@ -1,11 +1,22 @@
 // Generated from the optimized images in public/images (width and height in px).
-export type SiteImage = { src: string; width: number; height: number };
+export type SiteImage = {
+  src: string;
+  width: number;
+  height: number;
+  /**
+   * Where to keep the photo when it is cropped (CSS object-position), so the
+   * face stays in view on narrow screens. Defaults to the center.
+   */
+  focus?: string;
+};
 
+// Horizontal photos shown full screen: on a phone only the middle quarter of
+// each one fits, so each sets the point that stays in view.
 export const homeImages: SiteImage[] = [
-  { src: "/images/home/01.webp", width: 1920, height: 1080 },
-  { src: "/images/home/02.webp", width: 1920, height: 1080 },
-  { src: "/images/home/03.webp", width: 1920, height: 1080 },
-  { src: "/images/home/04.webp", width: 1920, height: 1080 },
+  { src: "/images/home/01.webp", width: 1920, height: 1080, focus: "50% 50%" },
+  { src: "/images/home/02.webp", width: 1920, height: 1080, focus: "66% 50%" },
+  { src: "/images/home/03.webp", width: 1920, height: 1080, focus: "36% 50%" },
+  { src: "/images/home/04.webp", width: 1920, height: 1080, focus: "64% 50%" },
 ];
 
 // Newest first (WordPress upload date). The order on the page is in content/gallery.ts.

@@ -46,6 +46,7 @@ export function Slideshow({ images, label, interval = 4000, fade = 900, sizes, c
           sizes={sizes}
           preload={i === 0}
           className={styles.slide}
+          style={image.focus ? { objectPosition: image.focus } : undefined}
           data-active={i === index}
           aria-hidden={i !== index}
         />
